@@ -28,7 +28,8 @@ _OPCODE_BUZZER = 0x28
 
 _PACKET_LENGTH = 8
 
-_RAW_NO_PROBE = -10
+_RAW_NO_PROBE = 0xFFF6
+_RAW_NEGATIVE = 0x8000
 _RAW_MIN = -500
 _RAW_MAX = 5000
 
@@ -56,7 +57,7 @@ def parse_temperatures(data: bytes) -> Temperatures | None:
     """
     if len(data) != _PACKET_LENGTH:
         return None
-    internal, ambient = struct.unpack_from("<2h", data)
+    internal, ambient = struct.unpack_from("<2H", data)
     return Temperatures(_decode_temperature(internal), _decode_temperature(ambient))
 
 
@@ -134,6 +135,11 @@ def _check_slot(slot: int) -> None:
 
 
 def _decode_temperature(raw: int) -> float | None:
-    if raw == _RAW_NO_PROBE or not _RAW_MIN <= raw <= _RAW_MAX:
+    if raw == _RAW_NO_PROBE:
+        return None
+    # Not a two's complement: -0.4 °C is 0x8004
+    if raw & _RAW_NEGATIVE:
+        raw = -(raw - _RAW_NEGATIVE)
+    if not _RAW_MIN <= raw <= _RAW_MAX:
         return None
     return raw / 10

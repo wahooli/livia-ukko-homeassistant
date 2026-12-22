@@ -102,24 +102,6 @@ async def test_keeps_the_target() -> None:
     await _run(check, dock=dock, keep_target=True, WATCHDOG_INTERVAL=0.01)
 
 
-async def test_clears_the_target_if_there_are_no_readings_otherwise() -> None:
-    """Test a dock that needs all slots before it sends temperatures."""
-
-    async def check(
-        dock: SimulatedDock, _session: DockSession, listener: _Listener
-    ) -> None:
-        while not listener.temperatures:
-            await asyncio.sleep(0.005)
-            dock.report()
-        assert "2201000000000022" in dock.take_written()
-        await asyncio.sleep(0.05)
-        assert dock.take_written() == []
-
-    dock = SimulatedDock()
-    dock.needs_all_slots = True
-    await _run(check, dock=dock, keep_target=True, WATCHDOG_INTERVAL=0.01)
-
-
 async def test_commands_and_button() -> None:
     """Test sending commands, and the packet of the button."""
 

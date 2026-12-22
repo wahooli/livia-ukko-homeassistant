@@ -74,7 +74,6 @@ class DockSession:
         self._queue: asyncio.Queue[tuple[bytes, ...] | None] = asyncio.Queue()
         self._closed = False
         self._last_reading = 0.0
-        self._has_reading = False
 
     def send(self, *commands: bytes) -> None:
         """Send commands, after those that are already waiting."""
@@ -105,7 +104,7 @@ class DockSession:
             return
         self._last_reading = asyncio.get_running_loop().time()
         self._listener.on_ready()
-        await self._process(keep_target=keep_target)
+        await self._process()
 
     async def _set_up(self, *, celsius: bool, keep_target: bool) -> None:
         await self._client.start_notify(protocol.CHARACTERISTIC_REPLY, self._on_reply)
@@ -117,13 +116,13 @@ class DockSession:
         )
         await asyncio.sleep(SUBSCRIBE_DELAY)
         await self._write(protocol.set_display_unit(celsius=celsius))
-        # The dock only starts to send temperatures after the slots were written
+        # The dock only starts to send temperatures after slot 2 was written
         for slot in range(1, protocol.SLOT_COUNT + 1):
             if slot != protocol.SLOT_INTERNAL or not keep_target:
                 await self._write(protocol.clear_target(slot))
         await self._write(protocol.battery_request())
 
-    async def _process(self, *, keep_target: bool) -> None:
+    async def _process(self) -> None:
         loop = asyncio.get_running_loop()
         next_battery_request = loop.time() + BATTERY_INTERVAL
         while True:
@@ -132,9 +131,7 @@ class DockSession:
                 async with asyncio.timeout(WATCHDOG_INTERVAL):
                     commands = await self._queue.get()
             except TimeoutError:
-                if keep_target and not self._has_reading:
-                    # Not seen so far, but the dock may need all slots after all
-                    commands = (protocol.clear_target(protocol.SLOT_INTERNAL),)
+                pass
             if commands is None:
                 return
             for command in commands:
@@ -159,7 +156,6 @@ class DockSession:
         _LOGGER.debug("Received temperatures %s: %s", data.hex(), temperatures)
         if temperatures is not None:
             self._last_reading = asyncio.get_running_loop().time()
-            self._has_reading = True
             self._listener.on_temperatures(temperatures)
 
     def _on_reply(self, _characteristic: Any, data: bytearray) -> None:

@@ -12,6 +12,12 @@ from custom_components.livia_ukko.protocol import BatteryLevels, Temperatures
         ("2b012b01f6fff6ff", 29.9, 29.9),
         ("e200ec00f6fff6ff", 22.6, 23.6),
         ("17010b01f6fff6ff", 27.9, 26.7),
+        # Below zero, from a freezer
+        ("0a006600f6fff6ff", 1.0, 10.2),
+        ("04806600f6fff6ff", -0.4, 10.2),
+        ("64806480f6fff6ff", -10.0, -10.0),
+        # Not captured: -0.0 and -50.1 °C
+        ("0080f581f6fff6ff", 0.0, None),
         # Without a reading
         ("f6ff2b01f6fff6ff", None, 29.9),
         ("2b01f6fff6fff6ff", 29.9, None),

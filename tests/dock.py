@@ -40,7 +40,6 @@ class SimulatedDock:
         self.fail_to_connect = False
         self.fail_to_write = False
         # Not seen on the real dock, but not ruled out after switching it on
-        self.needs_all_slots = False
         self.characteristics = {REPLY, UNKNOWN, COMMAND, TEMPERATURE}
         self.cache_cleared = False
         self.written: list[str] = []
@@ -76,13 +75,12 @@ class SimulatedDock:
 
     def report(self) -> None:
         """Report the temperatures, once the dock is set up."""
-        needed = set(range(1 if self.needs_all_slots else 2, 9))
-        if needed <= self._written_slots:
+        if 2 in self._written_slots:
             raw = [
-                -10 if value is None else round(value * 10)
+                0xFFF6 if value is None else round(abs(value) * 10) | (value < 0) << 15
                 for value in (self.internal, self.ambient, None, None)
             ]
-            self._notify(TEMPERATURE, struct.pack("<4h", *raw))
+            self._notify(TEMPERATURE, struct.pack("<4H", *raw))
 
     def press_button(self) -> None:
         """Silence the buzzer with the button of the dock."""
