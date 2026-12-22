@@ -1,0 +1,2 @@
+# Has the version of the Home Assistant release that it installs
+pytest-homeassistant[bluetooth]==2026.12.3

@@ -1,0 +1,88 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Device is already configured",
+      "already_in_progress": "Configuration flow is already in progress",
+      "no_devices_found": "No thermometer found. Take the probe out of the dock, switch the dock on, and disconnect all other apps from it. It has to be in range of a Bluetooth adapter or proxy that supports active connections."
+    },
+    "flow_title": "{name}",
+    "step": {
+      "confirm": {
+        "description": "Do you want to set up {name}?"
+      },
+      "user": {
+        "data": {
+          "address": "Device"
+        },
+        "data_description": {
+          "address": "The thermometer to add."
+        },
+        "description": "Choose a device to set up"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "alarm_active": {
+        "name": "Alarm",
+        "state": {
+          "off": "Inactive",
+          "on": "Active"
+        }
+      },
+      "alarm_interrupted": {
+        "name": "Alarm interrupted"
+      },
+      "connected": {
+        "name": "Connected"
+      }
+    },
+    "button": {
+      "silence": {
+        "name": "Silence alarm"
+      }
+    },
+    "number": {
+      "alarm_repeat": {
+        "name": "Alarm repeat"
+      },
+      "target_temperature": {
+        "name": "Target temperature"
+      }
+    },
+    "select": {
+      "display_unit": {
+        "name": "Display unit",
+        "state": {
+          "celsius": "°C",
+          "fahrenheit": "°F"
+        }
+      }
+    },
+    "sensor": {
+      "ambient_temperature": {
+        "name": "Ambient temperature"
+      },
+      "dock_battery": {
+        "name": "Dock battery"
+      },
+      "internal_temperature": {
+        "name": "Internal temperature"
+      },
+      "probe_battery": {
+        "name": "Probe battery"
+      }
+    },
+    "switch": {
+      "alarm": {
+        "name": "Target alarm"
+      },
+      "buzzer": {
+        "name": "Buzzer"
+      },
+      "exclusive": {
+        "name": "Exclusive control (enables alarm)"
+      }
+    }
+  }
+}

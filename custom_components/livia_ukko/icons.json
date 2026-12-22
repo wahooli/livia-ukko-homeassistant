@@ -1,0 +1,50 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "alarm_active": {
+        "default": "mdi:bell-outline",
+        "state": {
+          "on": "mdi:bell-ring"
+        }
+      }
+    },
+    "button": {
+      "silence": {
+        "default": "mdi:bell-off"
+      }
+    },
+    "number": {
+      "alarm_repeat": {
+        "default": "mdi:bell-sleep"
+      },
+      "target_temperature": {
+        "default": "mdi:thermometer-check"
+      }
+    },
+    "select": {
+      "display_unit": {
+        "default": "mdi:temperature-celsius"
+      }
+    },
+    "switch": {
+      "alarm": {
+        "default": "mdi:bell",
+        "state": {
+          "off": "mdi:bell-off-outline"
+        }
+      },
+      "buzzer": {
+        "default": "mdi:volume-high",
+        "state": {
+          "off": "mdi:volume-off"
+        }
+      },
+      "exclusive": {
+        "default": "mdi:lock",
+        "state": {
+          "off": "mdi:lock-open-variant"
+        }
+      }
+    }
+  }
+}

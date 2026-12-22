@@ -1,0 +1,15 @@
+# Home Assistant with the Bluetooth adapter of this computer, to test with a real dock:
+#   docker compose -f dev/compose.yaml up
+# Needs Linux with BlueZ. Restart it after every change of the integration.
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:2026.12.3
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - ./config:/config
+      - ./configuration.yaml:/config/configuration.yaml:ro
+      - ../custom_components:/config/custom_components:ro
+      - /run/dbus:/run/dbus:ro
